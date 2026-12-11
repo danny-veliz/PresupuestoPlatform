@@ -1,0 +1,13 @@
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react-swc";
+import path from "path";
+
+export default defineConfig({
+  server: { host: "::", port: 8081, hmr: { overlay: false } },
+  plugins: [react()],
+  resolve: { alias: { "@": path.resolve(__dirname, "./src") } },
+  build: {
+    // La librería de Excel solo se descarga cuando se carga un reporte o se exporta.
+    chunkSizeWarningLimit: 1200,
+  },
+});

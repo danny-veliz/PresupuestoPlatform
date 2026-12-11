@@ -1,0 +1,7 @@
+# Proyecto Supabase autoalojado del sistema de presupuesto (instancia propia,
+# separada de la de nómina, en la misma VM). Ver infra/README.md.
+project_id = "presupuesto-losandes"
+
+[auth]
+# Sin registro público: las cuentas las crea el superadministrador.
+enable_signup = false

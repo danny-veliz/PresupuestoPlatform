@@ -1,0 +1,4 @@
+# Sistema de presupuesto: respaldo diario 23:45 (después del de nómina, 23:30)
+SHELL=/bin/bash
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+45 23 * * * root /opt/presupuesto/respaldar.sh >/dev/null 2>&1

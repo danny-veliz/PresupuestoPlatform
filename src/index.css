@@ -1,0 +1,174 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   Tema Los Andes Latinos
+   Tomado del design system de la cooperativa (claude.ai/design):
+   verde bosque #206C31 como color rector, verde brillante #009038
+   como acento, forest ink #17241A (NCS S 8505-G80Y) para superficies
+   profundas, y neutros gris verdoso frío.
+
+   Los valores van en HSL porque es lo que consume tailwind.config.ts.
+   El equivalente hexadecimal del design system queda anotado al lado
+   para poder rastrear cada token hasta su origen.
+   ============================================================ */
+
+@layer base {
+  :root {
+    --background: 120 7% 97%;        /* neutral-50  #f7f8f7 */
+    --foreground: 120 9% 9%;         /* neutral-900 #141814 */
+
+    --card: 0 0% 100%;
+    --card-foreground: 120 9% 9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 120 9% 9%;
+
+    --primary: 133 54% 27%;          /* green-500  #206c31 — color rector */
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 135 56% 19%;     /* green-700  #154a22 */
+
+    --secondary: 120 6% 94%;         /* neutral-100 #eef0ee */
+    --secondary-foreground: 120 9% 9%;
+
+    --muted: 120 6% 94%;
+    --muted-foreground: 120 3% 37%;  /* neutral-600 #5b615b */
+
+    /* En shadcn `accent` es el fondo de hover de botones ghost y menús.
+       El design system pide justamente verde suave ahí, no el verde
+       brillante — ese va aparte, como brand-accent. */
+    --accent: 133 27% 94%;           /* green-50   #eaf3ec */
+    --accent-foreground: 135 56% 19%;
+    --brand-accent: 143 100% 28%;    /* lime-500   #009038 */
+
+    --success: 143 100% 28%;         /* success-500 #009038 */
+    --success-foreground: 0 0% 100%;
+
+    --warning: 39 84% 46%;           /* warning-500 #d99413 */
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 3 62% 48%;        /* danger-500  #c6362f */
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 120 5% 88%;            /* neutral-200 #e0e3e0 */
+    --input: 120 5% 88%;
+    --ring: 133 54% 27%;
+
+    --radius: 0.625rem;              /* radius-md 10px en tarjetas */
+
+    /* Barra lateral en el verde rector de la marca.
+       La opción activa va en pastilla blanca con texto verde: sobre un
+       verde medio, un verde más claro o más oscuro se distingue apenas. */
+    --sidebar-background: 133 54% 27%;   /* green-500 #206c31 */
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;             /* pastilla del ítem activo */
+    --sidebar-primary-foreground: 133 54% 27%;
+    --sidebar-accent: 137 40% 42%;            /* hover: verde aclarado */
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 136 40% 36%;
+    --sidebar-ring: 0 0% 100%;
+
+    --chart-1: 133 54% 27%;          /* green-500 */
+    --chart-2: 143 100% 28%;         /* lime-500 */
+    --chart-3: 134 26% 55%;          /* green-300 */
+    --chart-4: 39 84% 46%;           /* warning */
+    --chart-5: 205 67% 43%;          /* info */
+
+    /* Elevación: suave y fría, nunca pesada */
+    --shadow-xs: 0 1px 2px rgba(20, 24, 20, 0.06);
+    --shadow-sm: 0 1px 3px rgba(20, 24, 20, 0.08), 0 1px 2px rgba(20, 24, 20, 0.04);
+    --shadow-md: 0 4px 12px rgba(20, 24, 20, 0.08), 0 2px 4px rgba(20, 24, 20, 0.04);
+    --shadow-lg: 0 12px 28px rgba(20, 24, 20, 0.12), 0 4px 8px rgba(20, 24, 20, 0.05);
+    --shadow-brand: 0 8px 20px rgba(32, 108, 49, 0.22);
+  }
+
+  .dark {
+    --background: 134 22% 8%;
+    --foreground: 120 6% 94%;
+
+    --card: 134 20% 12%;
+    --card-foreground: 120 6% 94%;
+
+    --popover: 134 20% 12%;
+    --popover-foreground: 120 6% 94%;
+
+    /* El verde rector aclarado: #206c31 sobre fondo oscuro no contrasta */
+    --primary: 137 42% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-dark: 135 56% 19%;
+
+    --secondary: 134 15% 18%;
+    --secondary-foreground: 120 6% 94%;
+
+    --muted: 134 14% 20%;
+    --muted-foreground: 120 4% 65%;  /* neutral-400 */
+
+    --accent: 134 25% 18%;
+    --accent-foreground: 133 27% 94%;
+    --brand-accent: 141 73% 38%;     /* lime-400 */
+
+    --success: 141 73% 38%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 39 84% 46%;
+    --warning-foreground: 0 0% 100%;
+
+    --destructive: 3 62% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 134 14% 22%;
+    --input: 134 14% 22%;
+    --ring: 137 42% 42%;
+
+    /* En oscuro la barra baja al verde-700: el verde rector a pantalla
+       completa deslumbra sobre un fondo oscuro. */
+    --sidebar-background: 135 56% 19%;   /* green-700 #154a22 */
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 100%;
+    --sidebar-primary-foreground: 135 56% 19%;
+    --sidebar-accent: 136 36% 40%;       /* green-400 #418a55 */
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 134 45% 26%;
+    --sidebar-ring: 0 0% 100%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Cifras tabulares para los datos financieros */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .status-badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+  .status-badge-success {
+    @apply status-badge bg-success/10 text-success;
+  }
+  .status-badge-warning {
+    @apply status-badge bg-warning/10 text-warning;
+  }
+  .status-badge-danger {
+    @apply status-badge bg-destructive/10 text-destructive;
+  }
+  .status-badge-info {
+    @apply status-badge bg-primary/10 text-primary;
+  }
+  .status-badge-neutral {
+    @apply status-badge bg-muted text-muted-foreground;
+  }
+}

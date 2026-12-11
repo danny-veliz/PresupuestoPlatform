@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Presupuesto 2027 · Los Andes Latinos</title>
+  <link rel="icon" href="assets/logo.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="marca">
+        <img src="assets/logo.png" alt="Los Andes Latinos">
+        <div><b>Los Andes Latinos</b><small>Cooperativa de Ahorro y Crédito</small></div>
+      </div>
+      <nav class="nav">
+        <h6>Principal</h6>
+        <a href="#/panel"><i data-lucide="layout-dashboard"></i> Panel general</a>
+        <h6>Presupuesto <span id="anio-nav"></span></h6>
+        <a href="#/consolidado"><i data-lucide="landmark"></i> Presupuesto general</a>
+        <a href="#/agencia/norte"><span class="punto-ag" style="background:#7fb6e0"></span> Agencia Norte</a>
+        <a href="#/agencia/duran"><span class="punto-ag" style="background:#f2c36b"></span> Agencia Durán</a>
+        <a href="#/agencia/matriz"><span class="punto-ag" style="background:#ffffff"></span> Agencia Matriz</a>
+        <h6>Seguimiento mensual</h6>
+        <a href="#/carga"><i data-lucide="upload"></i> Cargar reporte <span class="badge-nav hidden" id="nav-carga"></span></a>
+        <a href="#/ejecucion"><i data-lucide="bar-chart-3"></i> Ejecución vs presupuesto</a>
+        <a href="#/indicadores"><i data-lucide="gauge"></i> Indicadores</a>
+        <h6>Control</h6>
+        <a href="#/reformas"><i data-lucide="stamp"></i> Reformas y actas <span class="badge-nav hidden" id="nav-reformas"></span></a>
+        <a href="#/ajustes"><i data-lucide="settings"></i> Ajustes y respaldo</a>
+      </nav>
+      <div class="sidebar-pie">
+        <div class="usuario"><span class="avatar" id="usuario-ini"></span><span id="usuario-nombre"></span></div>
+        <button data-accion="cambiar-usuario"><i data-lucide="user-round-pen"></i> Cambiar usuario</button>
+      </div>
+    </aside>
+    <div class="main">
+      <header class="topbar">
+        <button class="btn-icono" data-accion="menu" aria-label="Mostrar u ocultar menú"><i data-lucide="panel-left"></i></button>
+        <div class="migas" id="migas"></div>
+        <div class="der"><span class="badge b-ok"><i data-lucide="shield-check" style="width:14px;height:14px"></i> Presupuesto vigente</span></div>
+      </header>
+      <main class="contenido" id="vista"></main>
+      <footer class="pie">Desarrollado por Los Andes Latinos · Big Data y Analítica</footer>
+    </div>
+  </div>
+
+  <!-- Cajón de reforma presupuestaria -->
+  <div class="velo hidden" id="velo-cajon" data-accion="cerrar-cajon"></div>
+  <aside class="cajon" id="cajon" aria-label="Registrar reforma">
+    <div class="cajon-cab">
+      <div><div class="eyebrow">Reforma presupuestaria</div><h2>Registrar reforma</h2><p>El cambio se aplica a la agencia y se refleja en el presupuesto general.</p></div>
+      <button class="btn-icono" data-accion="cerrar-cajon" aria-label="Cerrar"><i data-lucide="x"></i></button>
+    </div>
+    <div class="cajon-cuerpo" id="cajon-cuerpo"></div>
+    <div class="cajon-pie">
+      <span class="muted" style="font-size:13.5px"><i data-lucide="lock" style="width:14px;height:14px;vertical-align:-2px"></i> Requiere acta de aprobación</span>
+      <div style="display:flex;gap:10px"><button class="btn btn-secundario" data-accion="cerrar-cajon">Cancelar</button><button class="btn btn-primario" data-accion="ref-aplicar"><i data-lucide="stamp"></i> Aplicar reforma</button></div>
+    </div>
+  </aside>
+
+  <datalist id="dl-cuentas"></datalist>
+  <input type="file" id="input-acta" accept=".pdf,image/*" class="hidden">
+  <input type="file" id="input-carga" accept=".xlsx,.xls,.xlsm,.csv,.txt" class="hidden">
+  <input type="file" id="archivo-respaldo" accept=".json" class="hidden">
+  <div class="toasts" id="toasts"></div>
+
+  <script src="js/vendor/lucide.min.js"></script>
+  <script src="js/vendor/xlsx.full.min.js"></script>
+  <script src="js/datos-presupuesto.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/graficos.js"></script>
+  <script src="js/tabla.js"></script>
+  <script src="js/vistas.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
